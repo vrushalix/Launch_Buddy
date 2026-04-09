@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpaceX Launch Control | Mission Dashboard</title>
+    <meta name="description" content="Live SpaceX and Global Launch Tracker - Real-time mission telemetry and countdowns.">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="spacex-theme">
+    <div class="background-overlay"></div>
+    
+    <header class="main-header">
+        <div class="logo-container">
+            <svg class="spacex-logo" viewBox="0 0 500 60" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.7 42.4C2.3 42.4 0 38.6 0 34.2V11h9.1v22.4c0 1.2.6 1.8 1.8 1.8h21.4c5.4 0 7.7 3.8 7.7 8.2v23.2h-9.1V44.2c0-1.2-.6-1.8-1.8-1.8H7.7zm49.9-1.2h21.4c5.4 0 7.7 3.8 7.7 8.2v23.2h-9.1V51.2c0-1.2-.6-1.8-1.8-1.8H48.5c-5.4 0-7.7-3.8-7.7-8.2V1h9.1v39c0 1.2.6 1.2 1.8 1.2zm108.7-23.2c-5.4 0-7.7-3.8-7.7-8.2V11h9.1v22.4c0 1.2.6 1.8 1.8 1.8h21.4c5.4 0 7.7 3.8 7.7 8.2v23.2h-9.1V44.2c0-1.2-.6-1.8-1.8-1.8h-21.4zm62.9-11h9.1v61.6h-9.1V7zm30.8 0h9.1v61.6h-9.1V7zm30.8 0h9.1v61.6h-9.1V7zm21.4 61.6c-5.4 0-7.7-3.8-7.7-8.2V7h9.1v51.6c0 1.2.6 1.8 1.8 1.8h21.4c5.4 0 7.7 3.8 7.7 8.2v.3c-1.2 0-32.3-.3-32.3-.3zm62.9-11h9.1v11h-9.1v-11zm-5.4-50.6h21.4c5.4 0 7.7 3.8 7.7 8.2v23.2h-9.1V28.4c0-1.2-.6-1.8-1.8-1.8h-21.4c-5.4 0-7.7-3.8-7.7-8.2V7.1C427 3.3 429.3 0 434.7 0h21.4c5.4 0 7.7 3.3 7.7 7.7V18h-9.1V9.2c0-1.2-.6-1.2-1.8-1.2h-21.4c-1.2 0-1.8.6-1.8 1.8v11.1c0 1.1.6 1.1 1.8 1.1h28.1l2.5 44z" fill="white"/>
+            </svg>
+            <span class="hub-title">LAUNCH CONTROL</span>
+        </div>
+        <nav class="system-status">
+            <div class="status-item">
+                <span class="label">SYSTEM STATUS</span>
+                <span class="value green-glow">NOMINAL</span>
+            </div>
+            <div class="status-item">
+                <span class="label">DATE</span>
+                <span id="current-date" class="value">APR 09 2026</span>
+            </div>
+            <div class="status-item">
+                <span class="label">TIME</span>
+                <span id="current-time" class="value">19:09:12 UTC</span>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Next Mission Section -->
+        <section class="next-mission-card grid-col-span-2">
+            <div class="card-header">
+                <span class="tag">NEXT MISSION</span>
+                <h2 id="next-mission-name">MISSION LOADING...</h2>
+            </div>
+            <div class="mission-details">
+                <div class="countdown-container">
+                    <div class="countdown-item">
+                        <span id="days" class="time-value">00</span>
+                        <span class="time-label">DAYS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours" class="time-value">00</span>
+                        <span class="time-label">HOURS</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes" class="time-value">00</span>
+                        <span class="time-label">MINUTES</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds" class="time-value">00</span>
+                        <span class="time-label">SECONDS</span>
+                    </div>
+                </div>
+                <div class="metadata-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">VEHICLE</span>
+                        <span id="next-vehicle" class="meta-value">---</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">LOCATION</span>
+                        <span id="next-location" class="meta-value">---</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">PROVIDER</span>
+                        <span id="next-provider" class="meta-value">---</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Telemetry / Graphic -->
+        <section class="telemetry-card">
+            <div class="card-header">
+                <span class="tag">TELEMETRY</span>
+                <h2>ORBITAL VIEW</h2>
+            </div>
+            <div class="telemetry-display">
+                <div class="radar-circle">
+                    <div class="radar-sweep"></div>
+                    <div class="target-point" style="top: 40%; left: 60%;"></div>
+                </div>
+                <div class="data-readout">
+                    <div class="readout-row">
+                        <span>ALTITUDE</span>
+                        <span class="mono-value"><span id="altitude">0.0</span> KM</span>
+                    </div>
+                    <div class="readout-row">
+                        <span>VELOCITY</span>
+                        <span class="mono-value"><span id="velocity">0</span> KM/S</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Launches List -->
+        <section class="upcoming-list-card grid-row-span-2">
+            <div class="card-header">
+                <span class="tag">UPCOMING</span>
+                <h2>LAUNCH SCHEDULE</h2>
+            </div>
+            <div id="launch-list" class="launch-list">
+                <!-- Items populated by JS -->
+                <div class="loading-state">FETCHING MISSION DATA...</div>
+            </div>
+        </section>
+
+        <!-- Payload Stats / Mission Info -->
+        <section class="payload-card">
+            <div class="card-header">
+                <span class="tag">MISSION SPECS</span>
+                <h2>PAYLOAD DATA</h2>
+            </div>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <span class="spec-label">ORBIT</span>
+                    <span id="payload-orbit" class="spec-value">LEO</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">MASS</span>
+                    <span id="payload-mass" class="spec-value">4,500 KG</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">CUSTOMER</span>
+                    <span id="payload-customer" class="spec-value">COMMERCIAL</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="system-footer">
+        <div class="footer-status">
+            <span class="dot pulse"></span> NETWORK CONNECTED
+        </div>
+        <div class="copyright">
+            © 2026 SPACEX DASHBOARD | DATA PROVIDED BY THE SPACE DEVS
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
